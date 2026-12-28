@@ -28,7 +28,7 @@ use crate::Transformer::transformer::Transformer as TransformerModel;
 type InnerBackend = Cuda<f32, i32>;
 type TrainBackend = Autodiff<InnerBackend>;
 
-const DATA_DIR: &str = "data";
+const DATA_DIR: &str = "data/ESPOSITO/Train";
 
 const EMBEDDING_DIMENSION: usize = 256;
 const NUM_HEADS: usize = 8;
@@ -415,7 +415,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     println!("CUDA device initialized");
 
-    let dataset = load_dataset(DATA_DIR)?;
+    let (dataset, _dataset_stats) = load_dataset(DATA_DIR)?;
 
     println!("Loaded {} translation pairs", dataset.len());
 
